@@ -1,0 +1,28 @@
+# Dataset and generated data
+/data/*.csv
+/data/bronze/*
+!/data/bronze/.gitkeep
+/data/silver/*
+!/data/silver/.gitkeep
+/data/gold/*
+!/data/gold/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Airflow
+logs/
+.airflow/
+
+# Spark
+spark-warehouse/
+metastore_db/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
