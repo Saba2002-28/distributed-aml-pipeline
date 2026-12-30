@@ -26,3 +26,4 @@ metastore_db/
 .idea/
 .DS_Store
 Thumbs.db
+/data/bronze_test/
