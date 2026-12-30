@@ -1,92 +1,100 @@
-\# Distributed AML Transaction Processing Pipeline
+# Distributed AML Transaction Processing Pipeline
 
+A distributed data engineering pipeline for processing financial transactions and generating prioritized Anti-Money Laundering (AML) review queues using Apache Spark and Apache Airflow.
 
+## Project Overview
 
-\## Overview
+This project aims to design and implement a distributed AML transaction processing system that processes large-scale financial transaction data, applies data quality and suspicious activity detection rules, and produces daily review queues for AML analysts.
 
+The pipeline follows a **Medallion Architecture** consisting of Bronze, Silver, and Gold processing layers. Apache Spark is used for data processing, while Apache Airflow manages workflow orchestration and scheduled execution.
 
+## Objectives
 
-This project implements a distributed Anti-Money Laundering (AML) transaction processing pipeline using Apache Spark and Apache Airflow.
+- Process the complete financial transaction dataset without sampling.
+- Preserve raw data and maintain transaction-level traceability.
+- Validate and transform financial records using explicit data types and quality rules.
+- Generate daily bank summaries and currency-specific analytics.
+- Identify potentially suspicious transactions using configurable scoring rules.
+- Produce a prioritized review queue for AML analysts.
+- Support reliable, reproducible, and auditable pipeline execution.
+- Evaluate distributed processing performance across different worker configurations.
 
+## Dataset
 
+**IBM HI-Small_Trans**
 
-The goal is to process financial transaction data, identify potentially suspicious transactions, and generate a daily review queue for AML analysts.
+| Property | Description |
+|---|---|
+| Source | IBM AML transaction dataset |
+| Total transactions | 5,078,345 |
+| Time range | September 1–18, 2022 |
+| Original columns | 11 |
+| Timestamp interpretation | UTC |
+| Currency types | 15 receiving and payment currencies |
 
+The original dataset is not included in this repository. It must be obtained separately and placed in the `data/` directory.
 
+## Architecture
 
-\## Dataset
+The pipeline is designed around three processing layers:
 
+### Bronze — Raw Data Ingestion
+- Preserve original transaction records.
+- Record ingestion metadata and file checksums.
+- Generate source row identifiers.
+- Detect duplicate file deliveries without removing genuine identical transactions.
 
+### Silver — Data Validation and Transformation
+- Apply an explicit data schema.
+- Validate transaction records and data types.
+- Preserve account identifiers and leading zeros.
+- Handle monetary values using decimal types.
+- Quarantine invalid records with rejection reasons.
+- Reconcile transaction amounts separately by currency.
 
-The project uses the complete IBM HI-Small\_Trans dataset.
+### Gold — Analytics and AML Review Queue
+- Generate daily bank and currency summaries.
+- Calculate transaction suspiciousness scores.
+- Rank outgoing transactions for analyst review.
+- Produce a prioritized queue with scores, reasons, and source references.
 
+## Technology Stack
 
+| Technology | Purpose |
+|---|---|
+| Python | Application and pipeline development |
+| Apache Spark 3.5.10 | Distributed data processing |
+| Apache Airflow 3.4.1 | Workflow orchestration |
+| Docker | Containerized execution |
+| Git | Version control |
+| GitHub | Source code hosting and project history |
 
-\- \*\*Source:\*\* IBM AML transaction dataset
+## Repository Structure
 
-\- \*\*Transactions:\*\* 5,078,345
+```text
+distributed-aml-pipeline/
+│
+├── config/             # Pipeline configuration
+├── dags/               # Airflow DAG definitions
+├── data/
+│   ├── bronze/         # Bronze data outputs
+│   ├── silver/         # Silver data outputs
+│   └── gold/           # Gold data outputs
+├── docs/               # Documentation and experiment results
+├── src/
+│   ├── bronze/         # Raw ingestion
+│   ├── silver/         # Validation and transformation
+│   └── gold/           # Analytics and review queue
+├── tests/              # Pipeline tests
+│
+├── download_dataset.py
+├── inspect_dataset.py
+├── .gitignore
+└── README.md
+```
 
-\- \*\*Time range:\*\* September 1–18, 2022
+## Reproducibility and Data Management
 
-\- \*\*Original columns:\*\* 11
+The project uses Git for source code version control and maintains a development history through incremental commits.
 
-\- \*\*Timestamp interpretation:\*\* UTC
-
-\- \*\*Currencies:\*\* 15 receiving and payment currencies
-
-
-
-The raw dataset is not included in this repository.
-
-
-
-\## Planned Architecture
-
-
-
-The pipeline is organized into three processing layers:
-
-
-
-\- \*\*Bronze:\*\* Preserve raw transaction records and ingestion metadata.
-
-\- \*\*Silver:\*\* Validate, clean, type, and prepare transaction records.
-
-\- \*\*Gold:\*\* Generate daily summaries and a prioritized AML analyst review queue.
-
-
-
-Apache Spark will handle distributed data processing, while Apache Airflow will orchestrate the daily pipeline.
-
-
-
-\## Technologies
-
-
-
-\- Python
-
-\- Apache Spark 3.5.10
-
-\- Apache Airflow 3.4.1
-
-\- Docker
-
-\- Git and GitHub
-
-
-
-\## Project Status
-
-
-
-Initial project setup and dataset inspection completed. Pipeline implementation is in progress.
-
-
-
-\## Repository Structure
-
-
-
-The project directory structure and implementation details will be documented as development progresses.
-
+Raw transaction data and generated processing outputs are excluded from the GitHub repository to avoid uploading large datasets and intermediate files.
