@@ -1,0 +1,89 @@
+C:\Users\User\Desktop\distributed-aml-pipeline>docker run --rm -v "%CD%:/workspace" -w /workspace apache/spark:3.5.10-scala2.12-java17-python3-r-ubuntu /opt/spark/bin/spark-submit --master local[2] --driver-memory 2g /workspace/src/silver/transform_silver.py
+26/12/31 15:27:28 INFO SparkContext: Running Spark version 3.5.10
+26/12/31 15:27:28 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/31 15:27:28 INFO SparkContext: Java version 17.0.21.1
+26/12/31 15:27:28 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/31 15:27:28 INFO ResourceUtils: ==============================================================
+26/12/31 15:27:28 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/31 15:27:28 INFO ResourceUtils: ==============================================================
+26/12/31 15:27:28 INFO SparkContext: Submitted application: AML-Silver-Transformation
+26/12/31 15:27:28 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/31 15:27:28 INFO ResourceProfile: Limiting resource is cpu
+26/12/31 15:27:28 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/31 15:27:29 INFO SecurityManager: Changing view acls to: spark
+26/12/31 15:27:29 INFO SecurityManager: Changing modify acls to: spark
+26/12/31 15:27:29 INFO SecurityManager: Changing view acls groups to:
+26/12/31 15:27:29 INFO SecurityManager: Changing modify acls groups to:
+26/12/31 15:27:29 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/31 15:27:29 INFO Utils: Successfully started service 'sparkDriver' on port 43829.
+26/12/31 15:27:29 INFO SparkEnv: Registering MapOutputTracker
+26/12/31 15:27:29 INFO SparkEnv: Registering BlockManagerMaster
+26/12/31 15:27:29 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/31 15:27:29 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/31 15:27:29 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/31 15:27:29 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-58608445-489d-4173-910e-aa0cab23352e
+26/12/31 15:27:29 INFO MemoryStore: MemoryStore started with capacity 1048.8 MiB
+26/12/31 15:27:29 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/31 15:27:29 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/31 15:27:29 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/31 15:27:29 INFO Executor: Starting executor ID driver on host 9301c5b92cf9
+26/12/31 15:27:29 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/31 15:27:29 INFO Executor: Java version 17.0.21.1
+26/12/31 15:27:29 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/31 15:27:29 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@43727264 for default.
+26/12/31 15:27:29 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 35795.
+26/12/31 15:27:29 INFO NettyBlockTransferService: Server created on 9301c5b92cf9:35795
+26/12/31 15:27:29 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/31 15:27:30 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 9301c5b92cf9, 35795, None)
+26/12/31 15:27:30 INFO BlockManagerMasterEndpoint: Registering block manager 9301c5b92cf9:35795 with 1048.8 MiB RAM, BlockManagerId(driver, 9301c5b92cf9, 35795, None)
+26/12/31 15:27:30 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 9301c5b92cf9, 35795, None)
+26/12/31 15:27:30 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 9301c5b92cf9, 35795, None)
+
+===== VALIDATION RESULTS =====
+Total rows: 5078345
+Accepted rows: 5078345
+Rejected rows: 0
+
+===== VALIDATION CHECK =====
+Row counts reconcile: True
+
+===== INVALID ROW SAMPLES =====
++-----------------+-------------+-----------------+
+|source_row_number|source_row_id|validation_errors|
++-----------------+-------------+-----------------+
++-----------------+-------------+-----------------+
+
+
+===== QUARANTINE DATASET =====
+Quarantine path: data/quarantine/transactions
+Quarantined rows: 0
+
+===== SILVER SCHEMA =====
+root
+ |-- Timestamp: string (nullable = true)
+ |-- From Bank: string (nullable = true)
+ |-- Account: string (nullable = true)
+ |-- To Bank: string (nullable = true)
+ |-- Account.1: string (nullable = true)
+ |-- Amount Received: string (nullable = true)
+ |-- Receiving Currency: string (nullable = true)
+ |-- Amount Paid: string (nullable = true)
+ |-- Payment Currency: string (nullable = true)
+ |-- Payment Format: string (nullable = true)
+ |-- Is Laundering: string (nullable = true)
+ |-- source_row_number: long (nullable = true)
+ |-- source_row_id: string (nullable = true)
+ |-- source_file_name: string (nullable = true)
+ |-- source_file_sha256: string (nullable = true)
+ |-- delivery_timestamp: timestamp (nullable = true)
+ |-- event_timestamp_utc: timestamp (nullable = true)
+ |-- event_date: date (nullable = true)
+ |-- delivery_date: date (nullable = true)
+ |-- sender_account_id: string (nullable = true)
+ |-- receiver_account_id: string (nullable = true)
+ |-- amount_received_decimal: decimal(38,18) (nullable = true)
+ |-- amount_paid_decimal: decimal(38,18) (nullable = true)
+ |-- validation_errors: string (nullable = false)
+ |-- is_valid: boolean (nullable = false)
+
+

@@ -1,0 +1,131 @@
+C:\Users\User\Desktop\distributed-aml-pipeline>docker run --rm -v "%CD%:/workspace" -w /workspace apache/spark:3.5.10-scala2.12-java17-python3-r-ubuntu /opt/spark/bin/spark-submit --master local[2] --driver-memory 2g /workspace/src/silver/transform_silver.py
+26/12/31 15:32:04 INFO SparkContext: Running Spark version 3.5.10
+26/12/31 15:32:04 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/31 15:32:04 INFO SparkContext: Java version 17.0.21.1
+26/12/31 15:32:04 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/31 15:32:04 INFO ResourceUtils: ==============================================================
+26/12/31 15:32:04 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/31 15:32:04 INFO ResourceUtils: ==============================================================
+26/12/31 15:32:04 INFO SparkContext: Submitted application: AML-Silver-Transformation
+26/12/31 15:32:04 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/31 15:32:04 INFO ResourceProfile: Limiting resource is cpu
+26/12/31 15:32:04 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/31 15:32:05 INFO SecurityManager: Changing view acls to: spark
+26/12/31 15:32:05 INFO SecurityManager: Changing modify acls to: spark
+26/12/31 15:32:05 INFO SecurityManager: Changing view acls groups to:
+26/12/31 15:32:05 INFO SecurityManager: Changing modify acls groups to:
+26/12/31 15:32:05 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/31 15:32:05 INFO Utils: Successfully started service 'sparkDriver' on port 39593.
+26/12/31 15:32:05 INFO SparkEnv: Registering MapOutputTracker
+26/12/31 15:32:05 INFO SparkEnv: Registering BlockManagerMaster
+26/12/31 15:32:05 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/31 15:32:05 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/31 15:32:05 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/31 15:32:05 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-b17d6d28-4523-4ce6-8a2e-4747c4271215
+26/12/31 15:32:05 INFO MemoryStore: MemoryStore started with capacity 1048.8 MiB
+26/12/31 15:32:05 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/31 15:32:06 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/31 15:32:06 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/31 15:32:06 INFO Executor: Starting executor ID driver on host 41c4b71bc5f8
+26/12/31 15:32:06 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/31 15:32:06 INFO Executor: Java version 17.0.21.1
+26/12/31 15:32:06 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/31 15:32:06 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@5d29a7d6 for default.
+26/12/31 15:32:06 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 33329.
+26/12/31 15:32:06 INFO NettyBlockTransferService: Server created on 41c4b71bc5f8:33329
+26/12/31 15:32:06 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/31 15:32:06 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 41c4b71bc5f8, 33329, None)
+26/12/31 15:32:06 INFO BlockManagerMasterEndpoint: Registering block manager 41c4b71bc5f8:33329 with 1048.8 MiB RAM, BlockManagerId(driver, 41c4b71bc5f8, 33329, None)
+26/12/31 15:32:06 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 41c4b71bc5f8, 33329, None)
+26/12/31 15:32:06 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 41c4b71bc5f8, 33329, None)
+
+===== VALIDATION RESULTS =====
+Total rows: 5078345
+Accepted rows: 5078345
+Rejected rows: 0
+
+===== VALIDATION CHECK =====
+Row counts reconcile: True
+
+===== INVALID ROW SAMPLES =====
++-----------------+-------------+-----------------+
+|source_row_number|source_row_id|validation_errors|
++-----------------+-------------+-----------------+
++-----------------+-------------+-----------------+
+
+
+===== QUARANTINE DATASET =====
+Quarantine path: data/quarantine/transactions
+Quarantined rows: 0
+
+===== OUTGOING AMOUNTS BY CURRENCY =====
++-----------------+--------------------------------+-----------------+
+|Payment Currency |total_amount_paid               |transaction_count|
++-----------------+--------------------------------+-----------------+
+|Australian Dollar|46903393007.430000000000000000  |136769           |
+|Bitcoin          |3039527.527573000000000000      |146066           |
+|Brazil Real      |309943602492.610000000000000000 |70703            |
+|Canadian Dollar  |80959662100.840000000000000000  |140042           |
+|Euro             |307419216606.810000000000000000 |1168297          |
+|Mexican Peso     |656440081973.270000000000000000 |110159           |
+|Ruble            |6701431087719.140000000000000000|155178           |
+|Rupee            |7008031220839.220000000000000000|190202           |
+|Saudi Riyal      |63730136950.840000000000000000  |89014            |
+|Shekel           |189379822979.300000000000000000 |192184           |
+|Swiss Franc      |75775761100.500000000000000000  |234860           |
+|UK Pound         |45885515372.470000000000000000  |180738           |
+|US Dollar        |695819564575.510000000000000000 |1895172          |
+|Yen              |6366561829331.840000000000000000|155209           |
+|Yuan             |351361926125.400000000000000000 |213752           |
++-----------------+--------------------------------+-----------------+
+
+
+===== INCOMING AMOUNTS BY CURRENCY =====
++------------------+---------------------------------+-----------------+
+|Receiving Currency|total_amount_received            |transaction_count|
++------------------+---------------------------------+-----------------+
+|Australian Dollar |47325025022.650000000000000000   |138511           |
+|Bitcoin           |3039533.809350000000000000       |148151           |
+|Brazil Real       |336820409452.400000000000000000  |71544            |
+|Canadian Dollar   |83673668079.800000000000000000   |141357           |
+|Euro              |302495780396.560000000000000000  |1172017          |
+|Mexican Peso      |766499875351.580000000000000000  |111030           |
+|Ruble             |10589498309435.880000000000000000|157361           |
+|Rupee             |9280027189467.940000000000000000 |192065           |
+|Saudi Riyal       |64042232804.470000000000000000   |89971            |
+|Shekel            |207462697795.760000000000000000  |194988           |
+|Swiss Franc       |76428522087.980000000000000000   |237884           |
+|UK Pound          |45742186229.450000000000000000   |181255           |
+|US Dollar         |589436924543.410000000000000000  |1879341          |
+|Yen               |7667912684692.410000000000000000 |156319           |
+|Yuan              |355448549429.770000000000000000  |206551           |
++------------------+---------------------------------+-----------------+
+
+
+===== SILVER SCHEMA =====
+root
+ |-- Timestamp: string (nullable = true)
+ |-- From Bank: string (nullable = true)
+ |-- Account: string (nullable = true)
+ |-- To Bank: string (nullable = true)
+ |-- Account.1: string (nullable = true)
+ |-- Amount Received: string (nullable = true)
+ |-- Receiving Currency: string (nullable = true)
+ |-- Amount Paid: string (nullable = true)
+ |-- Payment Currency: string (nullable = true)
+ |-- Payment Format: string (nullable = true)
+ |-- Is Laundering: string (nullable = true)
+ |-- source_row_number: long (nullable = true)
+ |-- source_row_id: string (nullable = true)
+ |-- source_file_name: string (nullable = true)
+ |-- source_file_sha256: string (nullable = true)
+ |-- delivery_timestamp: timestamp (nullable = true)
+ |-- event_timestamp_utc: timestamp (nullable = true)
+ |-- event_date: date (nullable = true)
+ |-- delivery_date: date (nullable = true)
+ |-- sender_account_id: string (nullable = true)
+ |-- receiver_account_id: string (nullable = true)
+ |-- amount_received_decimal: decimal(38,18) (nullable = true)
+ |-- amount_paid_decimal: decimal(38,18) (nullable = true)
+ |-- validation_errors: string (nullable = false)
+ |-- is_valid: boolean (nullable = false)
