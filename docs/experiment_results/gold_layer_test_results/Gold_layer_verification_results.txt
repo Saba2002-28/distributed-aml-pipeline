@@ -1,0 +1,34 @@
+Day 4 - Gold Layer Verification Results
+
+1. Gold datasets created successfully:
+   - daily_bank_currency_summary
+   - outgoing_transactions
+   - daily_review_queue
+
+2. Output partitioning:
+   - 18 event_date partitions created.
+   - All three datasets contain _SUCCESS markers.
+
+3. Daily review queue:
+   - Total transactions: 826
+   - Maximum transactions per day: 50
+   - Daily counts:
+     - 2022-09-01 to 2022-09-14: 50 transactions per day
+     - 2022-09-15: 46 transactions
+     - 2022-09-16: 46 transactions
+     - 2022-09-17: 23 transactions
+     - 2022-09-18: 11 transactions
+
+4. Validation:
+   - Minimum transaction rank: 1
+   - Maximum transaction rank: 50
+   - Duplicate source_row_number values: 0
+   - No day contains more than 50 transactions.
+
+5. Result:
+   Gold dataset creation and verification completed successfully.
+
+Note:
+Suspiciousness scores, selection reasons, and observed scoring values
+are placeholders at this stage. Actual AML scoring rules will be
+implemented and tested on Day 5.
