@@ -27,3 +27,8 @@ metastore_db/
 .DS_Store
 Thumbs.db
 /data/bronze_test/
+
+# Additional generated test and quarantine data
+/data/quarantine/
+/data/silver_test/
+/data/bronze_test/

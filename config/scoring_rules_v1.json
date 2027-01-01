@@ -1,0 +1,55 @@
+{
+  "version": "1.0",
+  "status": "frozen",
+  "frozen_date": "2027-01-01",
+
+  "development_period": {
+    "start_date": "2022-09-01",
+    "end_date": "2022-09-15"
+  },
+
+  "evaluation_period": {
+    "start_date": "2022-09-16",
+    "end_date": "2022-09-18"
+  },
+
+  "signals": {
+    "frequent_payments": {
+      "feature": "prior_24h",
+      "threshold": 20,
+      "condition": "greater_than_or_equal",
+      "weight": 30
+    },
+
+    "new_payees": {
+      "feature": "new_payees_prior_24h",
+      "threshold": 2,
+      "condition": "greater_than_or_equal",
+      "weight": 40
+    },
+
+    "rapid_movement": {
+      "feature": "outgoing_to_incoming_ratio",
+      "threshold": 40,
+      "condition": "greater_than_or_equal",
+      "weight": 30
+    }
+  },
+
+  "scoring": {
+    "formula": "30 * frequent_payments_flag + 40 * new_payee_flag + 30 * rapid_movement_flag",
+    "maximum_score": 100,
+    "null_ratio_handling": "If the ratio is null, rapid_movement_flag is 0."
+  },
+
+  "evaluation": {
+    "daily_queue_capacities": [20, 50],
+    "label_usage": "Is Laundering must not be used to calculate features, flags, thresholds, or scores. It is reserved for evaluation."
+  },
+
+  "limitations": [
+    "The outgoing-to-incoming ratio is a rapid-movement proxy, not proof that the same funds were transferred.",
+    "New-payee history is limited to the available dataset, so relationships before September 1, 2022 may not be identified.",
+    "Thresholds and weights are heuristic choices based on development-period data, not proof of laundering."
+  ]
+}
